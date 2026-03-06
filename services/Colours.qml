@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 
 import qs.config
 import qs.utils
+import qs.services
 import Caelestia
 import Quickshell
 import Quickshell.Io
@@ -19,10 +20,18 @@ Singleton {
     property bool previewLight
     readonly property M3Palette palette: showPreview ? preview : current
     readonly property M3TPalette tPalette: M3TPalette {}
-    readonly property M3Palette current: M3Palette {}
-    readonly property M3Palette preview: M3Palette {}
+    readonly property M3Palette current: M3Palette {
+        m3primary: root.useMediaColors ? mediaAnalyser.dominantColour : root.loadedCurrentPrimary
+    }
+    readonly property M3Palette preview: M3Palette {
+        m3primary: root.useMediaColors ? mediaAnalyser.dominantColour : root.loadedPreviewPrimary
+    }
     readonly property Transparency transparency: Transparency {}
     readonly property alias wallLuminance: analyser.luminance
+
+    property color loadedCurrentPrimary: "#ffb0ca"
+    property color loadedPreviewPrimary: "#ffb0ca"
+    readonly property bool useMediaColors: Config.services.dynamicMediaColors && !!Players.active?.trackArtUrl && mediaAnalyser.dominantColour != "transparent"
 
     function getLuminance(c: color): real {
         if (c.r == 0 && c.g == 0 && c.b == 0)
@@ -69,6 +78,13 @@ Singleton {
 
         for (const [name, colour] of Object.entries(scheme.colours)) {
             const propName = name.startsWith("term") ? name : `m3${name}`;
+            if (propName === "m3primary") {
+                if (isPreview)
+                    root.loadedPreviewPrimary = `#${colour}`;
+                else
+                    root.loadedCurrentPrimary = `#${colour}`;
+            }
+
             if (colours.hasOwnProperty(propName))
                 colours[propName] = `#${colour}`;
         }
@@ -89,6 +105,12 @@ Singleton {
         id: analyser
 
         source: Wallpapers.current
+    }
+
+    ImageAnalyser {
+        id: mediaAnalyser
+
+        source: Players.active?.trackArtUrl ?? ""
     }
 
     component Transparency: QtObject {

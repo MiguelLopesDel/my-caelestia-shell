@@ -449,8 +449,8 @@ Singleton {
             brightnessIncrement: services.brightnessIncrement,
             maxVolume: services.maxVolume,
             smartScheme: services.smartScheme,
-            defaultPlayer: services.defaultPlayer,
-            playerAliases: services.playerAliases
+            dynamicMediaColors: services.dynamicMediaColors,
+            defaultPlayer: services.defaultPlayer,            playerAliases: services.playerAliases
         };
     }
 
