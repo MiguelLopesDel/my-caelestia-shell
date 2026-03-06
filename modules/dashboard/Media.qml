@@ -200,6 +200,31 @@ Item {
             wrapMode: Players.active ? Text.NoWrap : Text.WordWrap
         }
 
+        StyledText {
+            id: lyrics
+
+            Layout.fillWidth: true
+            Layout.maximumWidth: parent.implicitWidth
+            Layout.topMargin: Appearance.spacing.smaller
+
+            visible: !!Lyrics.currentLyric
+            animate: true
+            horizontalAlignment: Text.AlignHCenter
+            text: Lyrics.currentLyric
+            color: Colours.palette.m3primary
+            font.pointSize: Appearance.font.size.small
+            font.italic: true
+            elide: Text.ElideRight
+
+            Behavior on text {
+                SequentialAnimation {
+                    NumberAnimation { target: lyrics; property: "opacity"; to: 0; duration: 100 }
+                    PropertyAction { target: lyrics; property: "text" }
+                    NumberAnimation { target: lyrics; property: "opacity"; to: 1; duration: 200 }
+                }
+            }
+        }
+
         RowLayout {
             id: controls
 

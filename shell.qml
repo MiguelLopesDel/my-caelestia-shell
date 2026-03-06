@@ -7,9 +7,18 @@ import "modules/drawers"
 import "modules/background"
 import "modules/areapicker"
 import "modules/lock"
+import "config"
 import Quickshell
+import QtQuick
 
 ShellRoot {
+    Component.onCompleted: {
+        console.log("------------------------------------------");
+        console.log("Caelestia Shell Starting...");
+        console.log("Feature: Dynamic Media Colors - " + (Config.services.dynamicMediaColors ? "ACTIVE ✅" : "DISABLED ❌"));
+        console.log("------------------------------------------");
+    }
+
     Background {}
     Drawers {}
     AreaPicker {}
